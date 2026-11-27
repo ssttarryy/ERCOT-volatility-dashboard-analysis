@@ -1,0 +1,7 @@
+pandas>=2.2
+numpy
+pyarrow
+plotly>=6
+streamlit>=1.40
+gridstatus  # only needed if the cached ercot_rtm_*.pkl files are missing
+pytest
