@@ -4,11 +4,11 @@ Interactive view of where 15-minute real-time price volatility has historically 
 at the four ERCOT trading hubs (HB_NORTH, HB_SOUTH, HB_WEST, HB_HOUSTON), 2021–2025.
 
 ## Run
-This project uses the **`.venv-1`** environment. It has streamlit, pyarrow and pytest, and it's the notebook
-kernel. The older `.venv` does **not** have streamlit. If VS Code says `No module named 'streamlit'`,
-open the Command Palette, run **Python: Select Interpreter**, choose `.venv-1`, then open a new terminal.
+This project's app uses the **`.venv`** environment (streamlit, pyarrow, pytest, plotly, pandas).
+The notebook kernel is `.venv-1`, which also has these packages. If VS Code says `No module named 'streamlit'`,
+open the Command Palette, run **Python: Select Interpreter**, choose `.venv`, then open a new terminal.
 ```bash
-source .venv-1/bin/activate
+source .venv/bin/activate
 pip install -r requirements.txt
 python -m volatility.data      # one-time: builds data/hubs_2021_2025.parquet from the cached pkls
 streamlit run app.py
