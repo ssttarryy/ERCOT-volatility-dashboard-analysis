@@ -3,6 +3,8 @@
 Interactive view of where 15-minute real-time price volatility has historically clustered
 at the four ERCOT trading hubs (HB_NORTH, HB_SOUTH, HB_WEST, HB_HOUSTON), 2021–2025.
 
+This is a personal project for practicing data analysis on ERCOT data and building a prototype dashboard to visualize price volatility from 2021 to 2025 across the ERCOT trading hubs. It's a work in progress, and some sections were created with Claude Code as a way to learn the tool.
+
 ## Run
 This project's app uses the **`.venv`** environment (streamlit, pyarrow, pytest, plotly, pandas).
 The notebook kernel is `.venv-1`, which also has these packages. If VS Code says `No module named 'streamlit'`,
