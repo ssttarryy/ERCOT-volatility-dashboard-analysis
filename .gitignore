@@ -5,4 +5,5 @@ __pycache__/
 .pytest_cache/
 *.pkl
 data/*.parquet
+!data/hubs_2021_2025.parquet
 .DS_Store
