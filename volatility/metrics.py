@@ -26,6 +26,7 @@ class Param:
     min: float
     max: float
     step: float
+    widget: str = "slider"  # "slider" or "number" (typed input)
 
 
 @dataclass(frozen=True)
@@ -58,7 +59,7 @@ METRICS: dict[str, Metric] = {m.key: m for m in [
            (Param("cutoff", "Cutoff ($/MWh)", 30, 1, 1000, 1),), fmt=".0f"),
     Metric("count_above_pct", "# of prices above Nth percentile", "count",
            _above_percentile, "sum",
-           (Param("percentile", "Percentile", 99, 50, 99.9, 0.1),),
+           (Param("percentile", "Percentile", 99, 50, 99.9, 0.1, widget="number"),),
            note="Percentile is computed over the currently selected hub and window.",
            fmt=".0f"),
     Metric("mean_abs_pct_change", "Mean |15-min % change|", "%",

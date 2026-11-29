@@ -44,9 +44,15 @@ st.sidebar.header("Metric")
 metric_key = st.sidebar.selectbox("Volatility measure", list(M.METRICS),
                                   format_func=lambda k: M.METRICS[k].label)
 metric = M.METRICS[metric_key]
-params = {p.name: st.sidebar.slider(p.label, float(p.min), float(p.max),
-                                    float(p.default), float(p.step))
-          for p in metric.params}
+def param_input(p):
+    args = (p.label, float(p.min), float(p.max), float(p.default), float(p.step))
+    if p.widget == "number":
+        return st.sidebar.number_input(*args, format="%.1f",
+                                       help=f"Enter a value from {p.min:g} to {p.max:g}.")
+    return st.sidebar.slider(*args)
+
+
+params = {p.name: param_input(p) for p in metric.params}
 
 st.sidebar.header("Heatmap")
 layout = st.sidebar.selectbox("Axes (rows × columns)", [
